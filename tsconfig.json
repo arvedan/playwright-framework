@@ -1,0 +1,61 @@
+{
+  "compilerOptions": {
+
+    // JavaScript target and Node.js module configuration
+    "target": "ES2023",
+    "module": "NodeNext",
+    "moduleResolution": "NodeNext",
+
+    // Enable Node.js globals such as process.env
+    "types": ["node"],
+
+    // Enable strict type checking across the framework
+    "strict": true,
+    "noUncheckedIndexedAccess": true,
+    "exactOptionalPropertyTypes": true,
+
+    // Code quality and maintainability
+    "noImplicitReturns": true,
+    "noImplicitOverride": true,
+    "noUnusedLocals": true,
+    "noUnusedParameters": true,
+    "forceConsistentCasingInFileNames": true,
+
+    // Allow JSON imports for data-driven testing
+    "resolveJsonModule": true,
+
+    // Playwright handles TypeScript transformation at runtime
+    "noEmit": true,
+    "isolatedModules": true,
+
+    // Skip type checking of declaration files
+    "skipLibCheck": true,
+
+    // Import aliases for reusable framework components
+    "paths": {
+      "@base/*": ["./src/base/*"],
+      "@pages/*": ["./src/pages/*"],
+      "@components/*": ["./src/components/*"],
+      "@services/*": ["./src/services/*"],
+      "@fixtures/*": ["./src/fixtures/*"],
+      "@assertions/*": ["./src/assertions/*"],
+      "@utils/*": ["./src/utils/*"],
+      "@test-data/*": ["./src/test-data/*"]
+    }
+  },
+
+  // Include framework source code, tests and Playwright configuration
+  "include": [
+    "src/**/*.ts",
+    "tests/**/*.ts",
+    "playwright.config.ts"
+  ],
+
+  // Exclude dependencies and generated artifacts
+  "exclude": [
+    "node_modules",
+    "playwright-report",
+    "test-results",
+    "dist"
+  ]
+}
